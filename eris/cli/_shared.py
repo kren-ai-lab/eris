@@ -99,6 +99,7 @@ def write_run_provenance(
     created_at: str,
     inputs: list[Path],
     extensions: dict[str, Any] | None = None,
+    output_info: dict[str, int] | None = None,
 ) -> None:
     """Write the provenance sidecar for a finished run."""
     parameters = {k: v for k, v in ctx.params.items() if k not in CONFIG_EXCLUDE}
@@ -116,4 +117,5 @@ def write_run_provenance(
         inputs=inputs,
         packages=("erislib", "numpy", "polars"),
         extensions=extensions,
+        output_info=output_info,
     )
