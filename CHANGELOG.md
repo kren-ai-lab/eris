@@ -3,6 +3,12 @@
 All notable changes to Eris are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixes
+
+- The `eris features` provenance sidecar records the table's `n_rows` and `n_cols` (features, without the id), like the other tools.
+
 ## 0.3.0
 
 ### Features
