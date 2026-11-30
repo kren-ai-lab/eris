@@ -32,7 +32,14 @@ def features(
     created_at = utc_now()
     table = eris.feature_table(index, source=source, pool=pool)
     write_atomically(out, table.write_csv)
-    write_run_provenance(ctx, out, command="features", created_at=created_at, inputs=[index])
+    write_run_provenance(
+        ctx,
+        out,
+        command="features",
+        created_at=created_at,
+        inputs=[index],
+        output_info={"n_rows": table.height, "n_cols": table.width - 1},
+    )
     typer.echo(f"Wrote {table.height} rows x {table.width - 1} features to {out}")
 
 

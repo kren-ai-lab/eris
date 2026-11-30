@@ -146,7 +146,11 @@ def test_pack_features_export_provenance(tmp_path: Path) -> None:
         runner.invoke(app, ["features", str(index), "--source", "graph_attr", "--out", str(table)]).exit_code
         == 0
     )
-    assert _doc(tmp_path / "f.csv.provenance.json")["command"] == "features"
+    doc = _doc(tmp_path / "f.csv.provenance.json")
+    assert doc["command"] == "features"
+    written = pl.read_csv(table)
+    assert doc["outputs"][0]["n_rows"] == written.height
+    assert doc["outputs"][0]["n_cols"] == written.width - 1
 
     pytest.importorskip("torch")
     art = next(p.parent for p in arts.rglob("meta.json"))
