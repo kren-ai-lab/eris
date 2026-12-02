@@ -84,6 +84,8 @@ target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
+tutorials/.cache/
+tutorials/outputs/
 
 # IPython
 profile_default/

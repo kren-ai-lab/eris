@@ -75,6 +75,10 @@ B-factor, explicitly interpreted pLDDT, backbone and side-chain torsions, local 
 and aligned external values. Residue graphs can add chain relations, relative directions and
 interface annotations. `eris.pool(...)` turns residue features into one structure-level vector.
 
+## Tutorials
+
+The [six Jupyter tutorials](tutorials/README.md) walk from structure selection and explicit representations through graphs, matrices, batch workflows and GearNet-Edge embeddings. Start with Tutorial 01 and continue in number order; each notebook also runs independently with bundled structures. Install Eris and notebook dependencies as described in the [tutorial setup](tutorials/README.md) or use the [development guide](DEVELOPMENT.md) for the `uv` workflow.
+
 ## Learned embeddings
 
 ```python
