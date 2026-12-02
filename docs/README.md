@@ -11,6 +11,7 @@ Start with the [quickstart](../README.md) to install Eris and encode a structure
 | Attach my own per-residue values | [External residue features](external_residue_features.md) |
 | Compute GearNet-Edge embeddings | [GearNet-Edge backend](gearnet_edge_backend.md) |
 | Explore complete workflows | [Example notebooks](../examples/README.md) |
+| Follow guided lessons with bundled structures | [Tutorials](../tutorials/README.md) |
 | Set up a checkout, change code and run checks | [Development guide](../DEVELOPMENT.md) |
 
 ## Python API help
