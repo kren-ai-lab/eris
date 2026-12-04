@@ -3,6 +3,13 @@
 All notable changes to Eris are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## 0.3.2
+
+### Fixes
+
+- `feature_table` says that atom-level representations without a structure-level vector (`atom_point_cloud`) cannot be tabulated, instead of suggesting `--pool`, which needs residue granularity.
+- Messages about a representation that cannot be tabulated no longer start with a sample id, which made them read as a problem with that structure.
+
 ## 0.3.1
 
 ### Fixes
