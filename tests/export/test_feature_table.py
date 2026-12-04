@@ -69,8 +69,11 @@ def test_nan_values_are_copied_not_replaced() -> None:
 def test_artifacts_without_a_structure_vector_are_rejected() -> None:
     contact_map = eris.encode(PDB, representation="residue_contact_map", use_cache=False)
 
-    with pytest.raises(FeatureTableError, match=r"cannot be tabulated.*no per-node features"):
+    with pytest.raises(FeatureTableError, match=r"^'residue_contact_map' cannot be tabulated"):
         eris.feature_table({"p1": contact_map})
+    atoms = eris.encode(PDB, representation="atom_point_cloud", use_cache=False)
+    with pytest.raises(FeatureTableError, match=r"^'atom_point_cloud' cannot be tabulated.*atom-level"):
+        eris.feature_table({"p1": atoms})
     with pytest.raises(FeatureTableError, match=r"--pool MODE.*--source graph_attr"):
         eris.feature_table({"p1": eris.encode(PDB, representation="residue_point_cloud", use_cache=False)})
 
