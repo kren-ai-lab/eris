@@ -42,14 +42,20 @@ def _source(meta: dict[str, Any], requested: str | None, sample_id: str) -> str:
         return requested
     found = [name for name in _DEFAULT_SOURCES if name in names]
     if not found:
+        # A property of the representation, not of this sample: the messages leave the id out.
         name = meta["representation_name"]
         if "node_attr" not in names:
             raise FeatureTableError(
-                f"{sample_id}: {name!r} cannot be tabulated: it has no structure-level vector "
+                f"{name!r} cannot be tabulated: it has no structure-level vector "
                 "and no per-node features to pool"
             )
+        if meta["granularity"] != "residue":
+            raise FeatureTableError(
+                f"{name!r} cannot be tabulated: it has no structure-level vector and its "
+                f"{meta['granularity']}-level features cannot be pooled"
+            )
         raise FeatureTableError(
-            f"{sample_id}: {name!r} has no structure-level vector; pool its node_attr "
+            f"{name!r} has no structure-level vector; pool its node_attr "
             "(pool=MODE, CLI: --pool MODE) or, for graphs, use source='graph_attr' (CLI: --source graph_attr)"
         )
     return found[0]
