@@ -12,12 +12,12 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [
     { name = "Diego Fernández Villegas" },
-    { name = "Diego Alvarez-Saravia" },
+    { name = "Diego Alvarez Saravia" },
     { name = "David Medina-Ortiz" },
 ]
 maintainers = [
     { name = "Diego Fernández Villegas" },
-    { name = "Diego Alvarez-Saravia" },
+    { name = "Diego Alvarez Saravia" },
     { name = "David Medina-Ortiz" },
 ]
 keywords = [

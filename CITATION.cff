@@ -3,7 +3,6 @@ message: "If you use Eris in your research, please cite it as below."
 title: "Eris: Explicit and Learned Numerical Representations of Protein Structures"
 abstract: "Encodes protein structures into validated explicit representations (point clouds, graphs, contact maps, distograms, voxel grids) and GearNet-Edge embeddings for machine learning."
 type: software
-version: 0.1.0
 license: MIT
 doi: 10.5281/zenodo.23512937
 authors:

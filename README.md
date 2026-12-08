@@ -206,13 +206,34 @@ uv sync --all-extras --group examples
 uv run marimo edit examples/01_explicit_representations.py
 ```
 
-## Citing and license
+## Citation
 
-If you use Eris in published work, please cite it using
-[`CITATION.cff`](https://github.com/kren-ai-lab/eris/blob/main/CITATION.cff), or the "Cite this
-repository" button on GitHub. Eris is released under the
-[MIT license](https://github.com/kren-ai-lab/eris/blob/main/LICENSE).
+If you use Eris in your research, please cite:
+
+> Fernández Villegas, D.; Álvarez Saravia, D.; Medina-Ortiz, D.
+> *Eris: Explicit and Learned Numerical Representations of Protein Structures*.
+> Version 0.3.2, 2026. Zenodo.
+> https://doi.org/10.5281/zenodo.23512937
+
+```bibtex
+@software{eris2026,
+  author    = {Fernández Villegas, Diego and Álvarez Saravia, Diego and Medina-Ortiz, David},
+  title     = {{Eris}: Explicit and Learned Numerical Representations of Protein Structures},
+  year      = {2026},
+  version   = {0.3.2},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.23512937},
+  url       = {https://doi.org/10.5281/zenodo.23512937}
+}
+```
+
+The DOI above always points to the latest version. To cite a specific release, use its version DOI from the [Zenodo record](https://doi.org/10.5281/zenodo.23512937).
+Machine-readable metadata lives in [CITATION.cff](https://github.com/kren-ai-lab/eris/blob/main/CITATION.cff).
 
 GearNet-Edge uses the official Multiview Contrast checkpoint from
 [Zenodo record 10.5281/zenodo.7723075](https://doi.org/10.5281/zenodo.7723075). Eris provides a
 native runtime for that checkpoint and did not train it.
+
+## License
+
+**MIT**. See [LICENSE](https://github.com/kren-ai-lab/eris/blob/main/LICENSE).
