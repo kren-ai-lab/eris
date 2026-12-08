@@ -1,8 +1,8 @@
-# Development Guide
+# Development guide
 
 ## Prerequisites
 
-- Python 3.11–3.14
+- Python 3.11-3.14
 - [uv](https://docs.astral.sh/uv/) (package manager)
 
 ## Dependencies
@@ -26,7 +26,7 @@ uv sync --all-extras
 uv sync --all-extras --group examples
 ```
 
-## Common Tasks
+## Common tasks
 
 ```bash
 uv run task format    # sort imports + ruff format
@@ -56,7 +56,7 @@ bash examples/run_ci_examples.sh                              # run them all, as
 uv run marimo edit examples/01_explicit_representations.py    # open one interactively
 ```
 
-## Project Structure
+## Project structure
 
 The package uses a flat layout:
 
@@ -88,7 +88,7 @@ changes. Use the test file nearest the affected behavior while iterating:
 Tests that need an optional dependency or the checkpoint skip when it is unavailable; a skip does
 not certify that integration.
 
-CI runs the suite on Python 3.11–3.14 and once against the lowest declared direct dependencies,
+CI runs the suite on Python 3.11-3.14 and once against the lowest declared direct dependencies,
 runs the examples, and checks prek hooks. Pushing a `v*` tag publishes to PyPI.
 
 When changing examples or the API they consume, run `bash examples/run_ci_examples.sh`.

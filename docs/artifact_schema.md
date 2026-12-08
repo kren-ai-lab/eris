@@ -1,4 +1,4 @@
-# Artifact Schema
+# Artifact schema
 
 Every persisted Eris representation is a directory containing:
 
