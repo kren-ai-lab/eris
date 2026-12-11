@@ -1,6 +1,6 @@
 #:schema https://www.schemastore.org/prek.json
 
-exclude = "^(.idea/|tests/data/)"
+exclude = "^(.idea/|tests/data/|tutorials/data/)"
 
 [[repos]]
 repo = "https://github.com/pre-commit/pre-commit-hooks"

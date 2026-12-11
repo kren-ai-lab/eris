@@ -89,6 +89,11 @@ examples = [
     "marimo>=0.25.1",
     "matplotlib>=3.11.2",
 ]
+tutorials = [
+    "matplotlib>=3.11.2",
+    "ipykernel>=6.29",
+    "nbmake>=1.5",
+]
 
 [tool.hatch.version]
 path = "eris/_version.py"
@@ -140,6 +145,13 @@ ignore = [
     "TC001",   # typer resolves annotations at runtime, so they stay imported
     "TC002",
     "TC003",
+]
+"tutorials/*.ipynb" = [
+    "T201",    # notebooks teach by printing
+    "B905",
+    "RUF001",
+    "A004",
+    "C408",
 ]
 "eris/features/*/features_*.py" = [
     "ARG001",  # registry callbacks share one (ctx, data, params) signature

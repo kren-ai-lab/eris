@@ -13,26 +13,22 @@ These six Jupyter notebooks teach Eris 0.3.1 using three bundled PDB snapshots. 
 
 ## Setup and execution
 
-Use Python 3.11–3.14. From the Eris checkout, install Eris and a Jupyter frontend with its Python kernel in the same environment. Eris's core installation includes Polars, NumPy, Biotite, Gemmi and AAIndex1:
+Use Python 3.11–3.14. From the Eris checkout, install the tutorial dependencies (Matplotlib, ipykernel, nbmake) and every extra with `uv`, then open the notebooks with that environment's kernel. Eris's core installation includes Polars, NumPy, Biotite, Gemmi and AAIndex1:
 
 ```bash
-python -m pip install -e . jupyterlab ipykernel
+uv sync --group tutorials --all-extras
+uv run jupyter lab tutorials/  # or any frontend using the .venv kernel
 ```
 
-Tutorials 02–04 plot figures and additionally require Matplotlib. Tutorials 02, 03 and 05 import IPython, which is installed with `ipykernel`:
+Tutorials 02–04 plot figures and require Matplotlib. Tutorials 02, 03 and 05 import IPython, which is installed with `ipykernel`. Tutorial 05 runs its native Eris workflow with the core installation; its optional `to_torch()` section requires PyTorch (`gearnet` extra) and its optional `to_pyg()` section requires PyTorch Geometric (`pyg` extra). Tutorial 06 requires the `gearnet` extra. Install only the extras for the sections you plan to run, for example `uv sync --group tutorials --extra gearnet`.
+
+Run notebooks with `tutorials/` as the working directory. To execute all of them headlessly and refresh the stored outputs:
 
 ```bash
-python -m pip install matplotlib
+uv run pytest --nbmake --overwrite tutorials/
 ```
 
-Tutorial 05 runs its native Eris workflow with the core installation. Its optional `to_torch()` section requires PyTorch (`gearnet` extra); its optional `to_pyg()` section requires PyTorch Geometric (`pyg` extra, which also installs PyTorch). Tutorial 06 requires the `gearnet` extra for real GearNet-Edge inference. Install only the extras for the sections you plan to run:
-
-```bash
-python -m pip install -e '.[gearnet]'  # Tutorial 05 Torch export and Tutorial 06
-python -m pip install -e '.[pyg]'      # Tutorial 05 PyG export
-```
-
-See the [development guide](../DEVELOPMENT.md) for the repository's `uv` workflow. Open notebooks from the repository root or `tutorials/` with a kernel using that environment. Each notebook prepends the local checkout to `sys.path` and prints `eris.__version__` and `eris.__file__` so you can verify the imported package. Each run writes to a new, ignored `.cache/eris_runs/<run-id>/` directory in the repository root. Outputs from an earlier execution do not collide with a fresh run. Notebook outputs are cleared in the committed files.
+CI runs the same command without `--overwrite` (see `.github/workflows/tutorials.yml`). See the [development guide](../DEVELOPMENT.md) for the rest of the `uv` workflow. Each notebook prints `eris.__version__`. Each run writes to a new, ignored `tutorials/.cache/eris_runs/<run-id>/` directory. The committed notebooks include their outputs, with stderr warnings removed.
 
 ## Input snapshots and attribution
 
